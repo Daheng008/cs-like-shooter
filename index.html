@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS-Like Shooter - HTML5/JS Edition</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/PointerLockControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/stats.min.js"></script>
+</head>
+<body>
+    <div id="loadingScreen">
+        <div class="loading-content">
+            <h1><i class="fas fa-crosshairs"></i> CS-LIKE SHOOTER</h1>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <p class="loading-text">Loading assets...</p>
+        </div>
+    </div>
+
+    <div id="startMenu" class="screen">
+        <div class="menu-container">
+            <h1><i class="fas fa-fire"></i> CS-LIKE SHOOTER</h1>
+            <p class="subtitle">HTML5/JavaScript 3D Shooter</p>
+
+            <div class="menu-buttons">
+                <button id="btnCampaign" class="menu-btn">
+                    <i class="fas fa-user"></i> Single Player Campaign
+                </button>
+                <button id="btnBomb" class="menu-btn">
+                    <i class="fas fa-bomb"></i> Bomb Mode (CS Classic)
+                </button>
+                <button id="btnTeamDeathmatch" class="menu-btn">
+                    <i class="fas fa-users"></i> Team Deathmatch
+                </button>
+                <button id="btnSettings" class="menu-btn">
+                    <i class="fas fa-cog"></i> Settings
+                </button>
+                <button id="btnInstructions" class="menu-btn">
+                    <i class="fas fa-info-circle"></i> How to Play
+                </button>
+            </div>
+
+            <div class="menu-footer">
+                <p>Controls: WASD to move, Mouse to look, Left Click to shoot, R to reload, E to interact</p>
+                <p>Press ESC to pause game</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="gameUI" class="hidden">
+        <div id="healthAmmo">
+            <div class="health-bar">
+                <div class="health-fill" id="healthFill"></div>
+                <span class="health-text"><i class="fas fa-heart"></i> <span id="healthValue">100</span></span>
+            </div>
+            <div class="ammo-counter">
+                <i class="fas fa-bullseye"></i> <span id="currentAmmo">30</span> / <span id="totalAmmo">90</span>
+            </div>
+            <div class="weapon-info">
+                <i class="fas fa-gun" id="weaponIcon"></i>
+                <span id="weaponName">Assault Rifle</span>
+            </div>
+        </div>
+
+        <div id="scoreBoard">
+            <div class="score-team">
+                <h3><i class="fas fa-skull-crossbones"></i> TERRORISTS</h3>
+                <p id="scoreT">0</p>
+            </div>
+            <div class="score-timer">
+                <h3><i class="fas fa-clock"></i> ROUND TIME</h3>
+                <p id="roundTimer">02:30</p>
+            </div>
+            <div class="score-team">
+                <h3><i class="fas fa-shield-alt"></i> COUNTER-TERRORISTS</h3>
+                <p id="scoreCT">0</p>
+            </div>
+        </div>
+
+        <div id="crosshair">
+            <div class="crosshair-line horizontal"></div>
+            <div class="crosshair-line vertical"></div>
+        </div>
+
+        <div id="messageCenter">
+            <div class="message" id="messageText"></div>
+        </div>
+    </div>
+
+    <div id="pauseMenu" class="screen hidden">
+        <div class="menu-container">
+            <h1><i class="fas fa-pause"></i> GAME PAUSED</h1>
+            <div class="menu-buttons">
+                <button id="btnResume" class="menu-btn">
+                    <i class="fas fa-play"></i> Resume Game
+                </button>
+                <button id="btnRestart" class="menu-btn">
+                    <i class="fas fa-redo"></i> Restart Round
+                </button>
+                <button id="btnMainMenu" class="menu-btn">
+                    <i class="fas fa-home"></i> Back to Main Menu
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="gameOverScreen" class="screen hidden">
+        <div class="menu-container">
+            <h1 id="gameOverTitle"></h1>
+            <div id="gameOverStats">
+                <p><i class="fas fa-skull"></i> Kills: <span id="statKills">0</span></p>
+                <p><i class="fas fa-times"></i> Deaths: <span id="statDeaths">0</span></p>
+                <p><i class="fas fa-bomb"></i> Bombs Planted: <span id="statBombs">0</span></p>
+                <p><i class="fas fa-clock"></i> Time Survived: <span id="statTime">0:00</span></p>
+            </div>
+            <div class="menu-buttons">
+                <button id="btnPlayAgain" class="menu-btn">
+                    <i class="fas fa-redo"></i> Play Again
+                </button>
+                <button id="btnGameOverMenu" class="menu-btn">
+                    <i class="fas fa-home"></i> Main Menu
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="gameCanvas"></canvas>
+
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/weapon.js"></script>
+    <script src="js/enemy.js"></script>
+    <script src="js/gamemode.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
